@@ -53,7 +53,7 @@ async function init() {
   if (!container || !config) return;
 
   const countsEl = document.getElementById('map-counts');
-  if (countsEl) countsEl.textContent = `States earned (DC counts too). ${badgeCounts()}`;
+  if (countsEl) countsEl.textContent = `Badges earned: ${badgeCounts()}`;
 
   const map = new maplibregl.Map({
     container,
