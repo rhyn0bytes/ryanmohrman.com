@@ -2,9 +2,48 @@
 layout: base
 map: true
 ---
-
+{% assign map_data = site.data.maps[page.map_data] %}
 <section class="my-8">
-  <div id="map" class="container"></div>
+  <div class="container">
+    <div id="map" class="road-trip-map" role="region" aria-label="{{ map_data.title | escape }}"></div>
+
+    <div class="row map-legend mt-4">
+      <div class="col-md-6 mb-3">
+        <h4>Visit badges</h4>
+        <ul class="list-unstyled" id="map-travelers">
+          {% for traveler in map_data.travelers %}
+          <li><strong>{{ traveler.name }}:</strong> {{ traveler.rule }}</li>
+          {% endfor %}
+        </ul>
+        <ul class="list-unstyled map-swatches">
+          <li><span class="swatch swatch-all"></span>Everyone earned a badge</li>
+          {% if map_data.travelers.size > 2 %}<li><span class="swatch swatch-some"></span>Some of us earned a badge</li>{% endif %}
+          <li><span class="swatch swatch-one"></span>One of us earned a badge</li>
+        </ul>
+        <p class="text-muted small" id="map-counts"></p>
+      </div>
+      {% if map_data.trips.size > 0 %}
+      <div class="col-md-6 mb-3">
+        <h4>Trips</h4>
+        <ol class="map-trips">
+          {% for trip in map_data.trips %}
+          <li><span class="swatch" style="background: {{ trip.color }}"></span>{{ trip.name }}</li>
+          {% endfor %}
+        </ol>
+        <p class="text-muted small">Routes follow the highways we drove, drawn through towns along the way.</p>
+      </div>
+      {% endif %}
+    </div>
+
+    {{ content }}
+  </div>
 </section>
 
-{{ content }}
+<script>
+  window.ROAD_TRIP_MAP = {
+    data: {{ map_data | jsonify }},
+    statesUrl: "{{ '/assets/data/us-states.geojson' | relative_url }}",
+    style: "{{ map_data.style | default: 'https://tiles.openfreemap.org/styles/positron' }}"
+  };
+</script>
+<script type="module" src="{{ '/assets/js/road-trip-map.js' | relative_url }}"></script>

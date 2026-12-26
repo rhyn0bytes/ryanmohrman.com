@@ -1,0 +1,68 @@
+# Road trips with Zeke and Kira (memorial map)
+#
+# Converted from the old Simplemaps config (assets/js/mapdata.js) on Dec 26, 2026.
+# This map is preserved as it was in December 2025. Please don't add to it.
+#
+# Each state lists who earned a visit badge there.
+
+title: Road trips with Zeke and Kira
+updated: December 2025
+
+travelers:
+  - id: ryan
+    name: Ryan
+    rule: Contribute to the state's economy
+  - id: zeke
+    name: Zeke
+    rule: Poop in the state
+  - id: kira
+    name: Kira
+    rule: Poop in the state
+
+states:
+  AL: [ryan]
+  AR: [ryan, zeke, kira]
+  AZ: [ryan, zeke, kira]
+  CA: [ryan, zeke, kira]
+  CO: [ryan, zeke, kira]
+  CT: [ryan]
+  DC: [ryan]
+  FL: [ryan]
+  GA: [ryan]
+  IA: [ryan, zeke, kira]
+  ID: [ryan, zeke, kira]
+  IL: [ryan, zeke, kira]
+  IN: [ryan, zeke, kira]
+  KS: [ryan, zeke, kira]
+  KY: [ryan, zeke, kira]
+  LA: [ryan, zeke]
+  MA: [ryan]
+  MD: [ryan]
+  MI: [ryan, zeke, kira]
+  MN: [ryan, zeke, kira]
+  MO: [ryan, zeke, kira]
+  MS: [ryan]
+  MT: [ryan, zeke, kira]
+  NC: [ryan]
+  ND: [ryan, zeke, kira]
+  NE: [ryan, zeke, kira]
+  NJ: [ryan]
+  NM: [ryan, zeke, kira]
+  NV: [ryan, zeke, kira]
+  NY: [ryan]
+  OH: [ryan, zeke, kira]
+  OK: [ryan, zeke, kira]
+  OR: [ryan, zeke, kira]
+  PA: [ryan, zeke, kira]
+  SC: [ryan]
+  SD: [ryan, zeke, kira]
+  TN: [ryan]
+  TX: [ryan, zeke, kira]
+  UT: [ryan, zeke, kira]
+  VA: [ryan]
+  WA: [ryan, zeke, kira]
+  WI: [ryan, zeke, kira]
+  WV: [ryan, zeke, kira]
+  WY: [ryan, zeke, kira]
+
+trips: []
