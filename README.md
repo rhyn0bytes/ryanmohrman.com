@@ -26,3 +26,12 @@ The initial design is based on [StartBootstrap's Creative Theme](https://startbo
   </div>
 </div>
 ```
+
+## Road trip maps
+
+Two pages share `_layouts/map.html` and `assets/js/road-trip-map.js` (MapLibre GL JS with OpenFreeMap tiles):
+
+- `/map/`: the memorial map of road trips with Zeke and Kira. Data in `_data/maps/zeke-and-kira.yml`, preserved as of December 2025.
+- `/map/rylee/`: road trips with Rylee. Data in `_data/maps/rylee.yml`.
+
+To add a state badge, add the state's two-letter code under `states:` with who earned it. To add a trip, add an entry under `trips:` with a name, a color and a `route` of points (`lat`, `lng`). Points with a `name` get a pin. Jekyll prints the YAML into the page as JSON at build time, so no plugin or YAML parser is needed in the browser. State shapes come from `assets/data/us-states.geojson` (generated from the `us-atlas` package, US Census data).

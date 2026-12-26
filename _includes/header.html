@@ -30,12 +30,14 @@
           <hr class="divider my-4">
         </div>
         <div class="col-lg-8 align-self-baseline">
-          <p class="text-white-75 font-weight-light map-subtitle">
-            The map below is used to visualize my roadtrips with my two late dogs. Sadly,
-            Kira passed away in Summer 2024 and Zeke passed away in Fall 2025.
-          </p>
-          <p class="text-white-75 font-weight-light map-subtitle mb-5">Latest update: December, 2025.</p>
+          {% for line in page.map_lines %}
+          <p class="text-white-75 font-weight-light map-subtitle">{{ line }}</p>
+          {% endfor %}
+          <p class="text-white-75 font-weight-light map-subtitle mb-5">{{ page.map_updated }}</p>
           <a class="btn btn-primary btn-xl js-scroll-trigger" href="#map">On to the Map</a>
+          {% if page.map_other %}
+          <a class="btn btn-outline-light btn-xl ml-md-2 mt-2 mt-md-0" href="{{ page.map_other.url | relative_url }}">{{ page.map_other.text }}</a>
+          {% endif %}
         </div>
       </div>
     </div>
