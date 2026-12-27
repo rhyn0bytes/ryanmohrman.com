@@ -19,10 +19,17 @@ function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// States are counted on their own; Washington, DC shows as "+ DC".
 function badgeCounts() {
-  const counts = Object.fromEntries(travelers.map((t) => [t.id, 0]));
-  Object.values(states).forEach((badges) => badges.forEach((id) => { counts[id] += 1; }));
-  return travelers.map((t) => `${t.name}: ${counts[t.id]}`).join(' · ');
+  const counts = Object.fromEntries(travelers.map((t) => [t.id, { states: 0, dc: false }]));
+  Object.entries(states).forEach(([code, badges]) => badges.forEach((id) => {
+    if (code === 'DC') counts[id].dc = true;
+    else counts[id].states += 1;
+  }));
+  return travelers.map((t) => {
+    const { states: n, dc } = counts[t.id];
+    return `${t.name}: ${n} ${n === 1 ? 'state' : 'states'}${dc ? ' + DC' : ''}`;
+  }).join(' · ');
 }
 
 // Uses the road-following line from scripts/build_routes.rb when there is one,
