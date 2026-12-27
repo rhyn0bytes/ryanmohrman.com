@@ -3,6 +3,7 @@ layout: base
 map: true
 ---
 {% assign map_data = site.data.maps[page.map_data] %}
+{% assign route_dir = '/assets/data/routes/' | append: page.map_data | append: '/' %}
 <section class="my-8">
   <div class="container">
     <div id="map" class="road-trip-map" role="region" aria-label="{{ map_data.title | escape }}"></div>
@@ -30,7 +31,7 @@ map: true
           <li><span class="swatch" style="background: {{ trip.color }}"></span>{{ trip.name }}</li>
           {% endfor %}
         </ol>
-        <p class="text-muted small">Routes follow the highways we drove, drawn through towns along the way.</p>
+        <p class="text-muted small">Dots mark the towns where we stayed overnight.</p>
       </div>
       {% endif %}
     </div>
@@ -43,6 +44,8 @@ map: true
   window.ROAD_TRIP_MAP = {
     data: {{ map_data | jsonify }},
     statesUrl: "{{ '/assets/data/us-states.geojson' | relative_url }}",
+    // Road-following lines made by scripts/build_routes.rb, keyed by trip id.
+    routeFiles: { {% for file in site.static_files %}{% if file.path contains route_dir %}"{{ file.basename }}": "{{ file.path | relative_url }}", {% endif %}{% endfor %}},
     style: "{{ map_data.style | default: 'https://tiles.openfreemap.org/styles/positron' }}"
   };
 </script>

@@ -25,19 +25,32 @@ function badgeCounts() {
   return travelers.map((t) => `${t.name}: ${counts[t.id]}`).join(' · ');
 }
 
-function tripsToGeoJSON() {
-  const lines = [];
-  const stops = [];
-  trips.forEach((trip, index) => {
-    lines.push({
+// Uses the road-following line from scripts/build_routes.rb when there is one,
+// and otherwise connects the trip's points with straight lines.
+async function tripsToGeoJSON() {
+  const routeFiles = config.routeFiles || {};
+  const lines = await Promise.all(trips.map(async (trip, index) => {
+    let coordinates = trip.route.map((p) => [p.lng, p.lat]);
+    if (routeFiles[trip.id]) {
+      try {
+        const road = await fetch(routeFiles[trip.id]).then((r) => r.json());
+        coordinates = road.geometry.coordinates;
+      } catch (err) {
+        console.warn(`Couldn't load the road line for ${trip.id}, using straight lines`, err);
+      }
+    }
+    return {
       type: 'Feature',
       properties: { name: trip.name, color: trip.color || '#1f78b4', order: index + 1 },
-      geometry: { type: 'LineString', coordinates: trip.route.map((p) => [p.lng, p.lat]) },
-    });
-    trip.route.filter((p) => p.name).forEach((p) => {
+      geometry: { type: 'LineString', coordinates },
+    };
+  }));
+  const stops = [];
+  trips.forEach((trip) => {
+    trip.route.filter((p) => p.overnight).forEach((p) => {
       stops.push({
         type: 'Feature',
-        properties: { name: p.name, color: trip.color || '#1f78b4' },
+        properties: { name: p.name || 'Overnight stop', color: trip.color || '#1f78b4' },
         geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
       });
     });
@@ -71,6 +84,8 @@ async function init() {
     f.properties.badges = badges.map((id) => nameOf[id] || id).join(', ');
   });
 
+  const tripData = trips.length ? await tripsToGeoJSON() : null;
+
   map.on('load', () => {
     // Put our layers under the base map's labels so city names stay readable.
     const firstLabel = map.getStyle().layers.find((l) => l.type === 'symbol');
@@ -95,7 +110,7 @@ async function init() {
     }, before);
 
     if (trips.length) {
-      const { lines, stops } = tripsToGeoJSON();
+      const { lines, stops } = tripData;
       map.addSource('trips', { type: 'geojson', data: lines });
       map.addSource('stops', { type: 'geojson', data: stops });
       map.addLayer({
@@ -129,7 +144,7 @@ async function init() {
 
     map.on('click', (e) => {
       const [stop] = map.queryRenderedFeatures(e.point, { layers: trips.length ? ['trip-stops'] : [] });
-      if (stop) return popup(e.lngLat, `<strong>${escapeHtml(stop.properties.name)}</strong>`);
+      if (stop) return popup(e.lngLat, `<strong>${escapeHtml(stop.properties.name)}</strong><br>Overnight stop`);
       const [trip] = map.queryRenderedFeatures(e.point, { layers: trips.length ? ['trip-lines'] : [] });
       if (trip) return popup(e.lngLat, `<strong>Trip ${trip.properties.order}</strong><br>${escapeHtml(trip.properties.name)}`);
       const [state] = map.queryRenderedFeatures(e.point, { layers: ['state-badges'] });

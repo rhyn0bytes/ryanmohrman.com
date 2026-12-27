@@ -4,9 +4,12 @@
 #   Ryan earns it by spending money there (passing through doesn't count).
 #   Rylee earns it by pooping there.
 #
-# trips: drawn in order. Each point in `route` is [lat, lng].
-#   Points with a name get a pin; the rest just keep the line on the highway.
-#   The line connects the points, so it's an approximate route, not turn-by-turn.
+# trips: drawn in order. Each point in `route` has a lat and lng.
+#   The points steer the route onto the right highways. Run
+#   `ruby scripts/build_routes.rb rylee` after changing them to rebuild the
+#   road-following lines in assets/data/routes/rylee/.
+#   Add `overnight: true` to a point to give it a dot on the map.
+#   `name` is the label for that dot.
 
 title: Road trips with Rylee
 updated: December 2026
