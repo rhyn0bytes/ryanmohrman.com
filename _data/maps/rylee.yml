@@ -38,8 +38,8 @@ trips:
     color: "#1f78b4"
     route:
       - { name: Seattle, lat: 47.6062, lng: -122.3321 }
-      - { name: Issaquah, lat: 47.5301, lng: -122.0326 }
-      - { name: Snoqualmie Pass, lat: 47.4245, lng: -121.4137 }
+      - { lat: 47.5301, lng: -122.0326 }   # Issaquah
+      - { lat: 47.4245, lng: -121.4137 }   # Snoqualmie Pass
       - { lat: 46.9965, lng: -120.5478 }   # Ellensburg
       - { lat: 46.6021, lng: -120.5059 }   # Yakima
       - { lat: 46.2112, lng: -119.1372 }   # Kennewick
@@ -77,9 +77,9 @@ trips:
       - { name: Las Vegas, lat: 36.1699, lng: -115.1398 }
       - { lat: 35.6108, lng: -115.3884 }   # Primm
       - { lat: 35.2650, lng: -116.0731 }   # Baker
-      - { name: Barstow, lat: 34.8958, lng: -117.0173 }
+      - { lat: 34.8958, lng: -117.0173 }   # Barstow
       - { lat: 34.4439, lng: -116.9675 }   # Lucerne Valley
-      - { name: Yucca Valley, lat: 34.1142, lng: -116.4323 }
+      - { lat: 34.1142, lng: -116.4323 }   # Yucca Valley
       - { lat: 34.0481, lng: -116.5806 }   # Morongo Valley
       - { name: Palm Springs, lat: 33.8303, lng: -116.5453 }
 
