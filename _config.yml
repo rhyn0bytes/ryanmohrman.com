@@ -53,3 +53,4 @@ exclude:
   - markdown-resume/
   - Makefile
   - latex-resume/
+  - scripts/
