@@ -34,4 +34,17 @@ Two pages share `_layouts/map.html` and `assets/js/road-trip-map.js` (MapLibre G
 - `/map/`: the memorial map of road trips with Zeke and Kira. Data in `_data/maps/zeke-and-kira.yml`, preserved as of December 2025.
 - `/map/rylee/`: road trips with Rylee. Data in `_data/maps/rylee.yml`.
 
-To add a state badge, add the state's two-letter code under `states:` with who earned it. To add a trip, add an entry under `trips:` with a name, a color and a `route` of points (`lat`, `lng`). Points with a `name` get a pin. Jekyll prints the YAML into the page as JSON at build time, so no plugin or YAML parser is needed in the browser. State shapes come from `assets/data/us-states.geojson` (generated from the `us-atlas` package, US Census data).
+To add a state badge, add the state's two-letter code under `states:` with who earned it. To add a trip, add an entry under `trips:` with a name, a color and a `route` of points (`lat`, `lng`). The points steer the route onto the right highways. Add `overnight: true` (and a `name`) to a point to give it a dot on the map.
+
+### Road-following route lines
+
+The map draws each trip from `assets/data/routes/<map>/<trip-id>.geojson` when that file exists, and falls back to straight lines between the points. To build or refresh those files after changing a route:
+
+```sh
+ruby scripts/build_routes.rb rylee
+git add assets/data/routes
+```
+
+The script asks OSRM's public demo server for driving directions through each trip's points (no key needed, light use only). Set `OSRM_URL` to use another OSRM server. If a line takes a small detour into a town, move that point onto the highway or delete it, then run the script again.
+
+Jekyll prints the YAML into the page as JSON at build time, so no plugin or YAML parser is needed in the browser. State shapes come from `assets/data/us-states.geojson` (generated from the `us-atlas` package, US Census data).
